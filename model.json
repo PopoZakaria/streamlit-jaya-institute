@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "Curricular_units_1st_sem_enrolled": 0.869393834441245,
+    "Curricular_units_1st_sem_approved": -1.1733995007999087,
+    "Curricular_units_1st_sem_evaluations": 0.08904140387738996,
+    "Curricular_units_1st_sem_grade": -0.10224525359778612
+  },
+  "intercept": 0.31907002686955954,
+  "threshold": 0.17402767270351296
+}
