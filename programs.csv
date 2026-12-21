@@ -1,18 +1,18 @@
-Course,Dropout,Enrolled,Graduate
-33,8,3,1
-171,82,37,96
-8014,71,21,123
-9003,86,37,87
-9070,51,42,133
-9085,90,75,172
-9119,92,64,14
-9130,78,21,42
-9147,134,108,138
-9238,65,42,248
-9254,96,41,115
-9500,118,100,548
-9556,33,17,36
-9670,95,48,125
-9773,101,34,196
-9853,85,50,57
-9991,136,54,78
+program,Dropout,Enrolled,Graduate
+Advertising and Marketing Management,95,48,125
+Agronomy,86,37,87
+Animation and Multimedia Design,82,37,96
+Basic Education,85,50,57
+Biofuel Production Technologies,8,3,1
+Communication Design,51,42,133
+Equinculture,78,21,42
+Informatics Engineering,92,64,14
+Journalism and Communication,101,34,196
+Management,134,108,138
+Management (malam),136,54,78
+Nursing,118,100,548
+Oral Hygiene,33,17,36
+Social Service,65,42,248
+Social Service (malam),71,21,123
+Tourism,96,41,115
+Veterinary Nursing,90,75,172

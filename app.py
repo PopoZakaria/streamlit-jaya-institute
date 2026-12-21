@@ -56,8 +56,10 @@ with individual:
         st.write("Jika jumlah mata kuliah yang diambil nol, verifikasi registrasi terlebih dahulu.")
 
 with overview:
-    table = pd.read_csv(ROOT / "programs.csv", index_col="Course")
-    selected = st.multiselect("Kode program studi • kosong berarti semua", table.index.tolist())
+    table = pd.read_csv(ROOT / "programs.csv", index_col="program")
+    table.index.name = "Program studi"
+    st.subheader("Perbandingan program studi")
+    selected = st.multiselect("Program studi", sorted(table.index), placeholder="Semua program studi")
     if selected:
         table = table.loc[selected].copy()
     total = int(table.to_numpy().sum())
@@ -68,7 +70,14 @@ with overview:
     c.metric("Proporsi dropout", f"{dropout / total:.2%}")
     table["Total"] = table.sum(axis=1)
     table["Dropout (%)"] = (100 * table.Dropout / table.Total).round(2)
-    table.index = table.index.astype(str)
-    st.bar_chart(table["Dropout (%)"], color="#11796d")
-    st.dataframe(table.sort_values("Dropout (%)", ascending=False))
-    st.caption("Penyebut mencakup mahasiswa aktif. Periksa ukuran kelompok sebelum membandingkan persentase.")
+    table = table.sort_values("Dropout (%)", ascending=False)
+    st.subheader("Proporsi dropout per program studi")
+    st.caption("Persentase dihitung dari seluruh mahasiswa di setiap program, termasuk mahasiswa aktif.")
+    st.bar_chart(table.reset_index(), x="Program studi", y="Dropout (%)",
+                 horizontal=True, sort=False, height=max(160, 33 * len(table) + 55),
+                 color="#11796d")
+    st.subheader("Rincian status mahasiswa")
+    st.dataframe(table.rename(columns={"Enrolled": "Aktif", "Graduate": "Lulus"}),
+                 column_config={"Dropout (%)": st.column_config.NumberColumn(format="%.2f%%")},
+                 width="stretch")
+    st.caption("Periksa ukuran kelompok sebelum membandingkan persentase. Kelompok kecil lebih sensitif terhadap satu kasus.")
